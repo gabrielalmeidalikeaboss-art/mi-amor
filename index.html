@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coraline - O Enigma das Memórias</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght=0,200..800;1,200..800&family=Reenie+Beanie&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #040508;
+            color: #e2e8f0;
+            user-select: none;
+            overflow: hidden;
+        }
+        
+        .font-creepster {
+            font-family: 'Creepster', system-ui;
+        }
+
+        .font-gothic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwritten {
+            font-family: 'Reenie Beanie', cursive;
+        }
+
+        .fog-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(20, 16, 38, 0.6) 0%, rgba(4, 5, 8, 1) 100%);
+        }
+
+        /* Botão de Costura 3D */
+        .sewing-button {
+            position: relative;
+            background: radial-gradient(circle, #18192a 30%, #0a0b14 90%);
+            box-shadow: 
+                inset 0 4px 6px rgba(255, 255, 255, 0.08),
+                inset 0 -4px 6px rgba(0, 0, 0, 0.8),
+                0 8px 16px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .sewing-button:active {
+            transform: scale(0.92);
+        }
+
+        .sewing-button.locked {
+            opacity: 0.35;
+            cursor: not-allowed;
+            filter: grayscale(0.9);
+            box-shadow: none !important;
+            border-color: rgba(51, 65, 85, 0.4) !important;
+        }
+
+        /* Efeito de Visão com a Pedra Verde */
+        .seeing-stone-active {
+            filter: hue-rotate(85deg) saturate(1.8) contrast(1.25);
+            transition: filter 0.6s ease;
+        }
+
+        .glow-green {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);
+        }
+
+        .glow-pink {
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .float-item {
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .tape-effect {
+            background: rgba(236, 72, 153, 0.25);
+            backdrop-filter: blur(2px);
+            transform: rotate(-2deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(10, 11, 20, 0.5);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 99px;
+        }
+
+        /* Animação de pulsar do anel do ritmo */
+        @keyframes rhythm-pulse {
+            0% { transform: scale(1.6); opacity: 0.1; }
+            100% { transform: scale(1.0); opacity: 0.9; }
+        }
+        .rhythm-ring-active {
+            animation: rhythm-pulse 1.5s infinite linear;
+        }
+
+        /* Animação de digitação de IA */
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 m-0">
+
+    <!-- Container Principal (Molde Celular) -->
+    <div id="app-container" class="relative w-full max-w-md h-[96vh] sm:h-[90vh] mx-auto bg-[#07080e] rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-950 flex flex-col justify-between select-none">
+        
+        <!-- Papel de parede antigo e névoa de fundo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none z-0" style="background-image: radial-gradient(#ec4899 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute inset-0 fog-bg pointer-events-none z-0"></div>
+
+        <!-- ================= TELA 1 - TELA INICIAL (PORTAL) ================= -->
+        <div id="screen-portal" class="absolute inset-0 z-50 flex flex-col items-center justify-between p-6 bg-[#040508] transition-all duration-700">
+            <!-- HEADER -->
+            <div class="w-full flex justify-between items-center opacity-50 px-4 mt-4">
+                <span class="text-[10px] text-pink-500 font-mono tracking-widest uppercase">Mundo Real</span>
+                <span class="text-xs text-pink-500">🕸️</span>
+                <span class="text-[10px] text-pink-500 font-mono tracking-widest uppercase">Outro Mundo</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center my-auto">
+                <h1 class="font-creepster text-5xl md:text-6xl text-pink-500 tracking-wider mb-2 drop-shadow-[0_4px_12px_rgba(236,72,153,0.6)]">CORALINE</h1>
+                <p class="text-xs text-slate-400 max-w-[280px] leading-relaxed mb-10 font-light">
+                    Cuidado com o que deseja. Desvende os puzzles ocultos atrás da porta secreta para libertar as almas costuradas.
+                </p>
+                
+                <!-- Buraco da Fechadura Interativo -->
+                <div id="lock-zone" class="relative w-36 h-36 flex items-center justify-center bg-slate-950 rounded-full border border-pink-500/20 shadow-[0_0_20px_rgba(236,72,153,0.1)] transition-all duration-300">
+                    <div class="absolute inset-1.5 rounded-full bg-gradient-to-t from-pink-950/30 to-indigo-950/30 animate-pulse"></div>
+                    <svg class="w-14 h-20 text-pink-500/80 drop-shadow-[0_0_8px_rgba(236,72,153,0.8)] z-10" viewBox="0 0 100 150" fill="currentColor">
+                        <circle cx="50" cy="45" r="28" stroke="currentColor" stroke-width="8" fill="none"/>
+                        <circle cx="38" cy="38" r="4"/>
+                        <circle cx="62" cy="38" r="4"/>
+                        <path d="M 40 70 L 60 70 L 65 110 L 75 130 L 25 130 L 35 110 Z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Chave de Botão para Desbloqueio -->
+            <div class="w-full flex flex-col items-center mb-6">
+                <span class="text-[10px] text-pink-500/70 uppercase tracking-widest mb-3 animate-bounce">Arraste ou Toque na Chave</span>
+                <div id="key-item" class="cursor-pointer active:scale-95 transition-transform duration-200 p-2 z-20">
+                    <svg class="w-16 h-24 text-amber-500 hover:text-amber-400 drop-shadow-[0_4px_12px_rgba(245,158,11,0.6)] transition-colors" viewBox="0 0 100 180" fill="currentColor">
+                        <circle cx="50" cy="45" r="32" stroke="currentColor" stroke-width="8" fill="none" />
+                        <circle cx="40" cy="35" r="6" />
+                        <circle cx="60" cy="35" r="6" />
+                        <circle cx="40" cy="55" r="6" />
+                        <circle cx="60" cy="55" r="6" />
+                        <rect x="44" y="77" width="12" height="75" />
+                        <path d="M 56 122 L 72 122 L 72 134 L 56 134 Z" />
+                        <path d="M 56 138 L 76 138 L 76 150 L 56 150 Z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TELA 2 - MAPA DOS PUZZLES ================= -->
+        <div id="screen-otherworld" class="absolute inset-0 z-40 hidden flex-col justify-between p-5 transition-opacity duration-700">
+            
+            <!-- HUD Superior -->
+            <div class="z-20 flex justify-between items-center bg-slate-950/70 backdrop-blur-md p-3 rounded-2xl border border-slate-900">
+                <div class="flex items-center gap-2">
+                    <div class="relative w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center border border-pink-500/30">
+                        <span id="soul-count" class="text-pink-400 font-bold text-sm">0</span>
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-cyan-400 rounded-full animate-ping"></span>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-400 uppercase tracking-widest leading-none">Chaves de Alma</p>
+                        <p class="text-xs font-semibold text-slate-200">Progresso: <span id="soul-progress">0/6</span></p>
+                    </div>
+                </div>
+
+                <!-- Botão de Som -->
+                <button id="btn-audio" class="p-2.5 bg-slate-900/85 hover:bg-slate-800 rounded-xl border border-slate-850 text-pink-400 transition-all">
+                    <svg id="icon-music-off" class="w-4 h-4 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                    <svg id="icon-music-on" class="w-4 h-4 hidden animate-spin" style="animation-duration: 5s;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Área de Ação e Pedra de Vidro -->
+            <div class="flex-1 flex flex-col justify-center my-2 gap-3">
+                
+                <!-- Pedra de Vidro (Seeing Stone) -->
+                <div class="w-full flex justify-center">
+                    <button id="btn-seeing-stone" class="group relative flex flex-col items-center p-2 rounded-xl bg-gradient-to-br from-teal-950/40 to-emerald-950/10 border border-teal-500/20 transition-all active:scale-95 duration-200 cursor-pointer max-w-[150px]">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <svg class="w-full h-full text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)] transition-transform group-hover:rotate-12 duration-500" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M 50 10 L 90 85 L 10 85 Z" stroke="currentColor" stroke-width="6" fill="rgba(16,185,129,0.1)" />
+                                <circle cx="50" cy="58" r="14" fill="#07080e" stroke="currentColor" stroke-width="4" />
+                            </svg>
+                            <div class="absolute w-2.5 h-2.5 rounded-full bg-white opacity-80 top-8 left-8 animate-ping"></div>
+                        </div>
+                        <span class="text-[9px] text-teal-300 uppercase tracking-widest font-bold mt-1 text-center">Pedra de Vidro</span>
+                        <span id="stone-status-text" class="text-[7px] text-emerald-400/70">Revelar Pistas Ocultas</span>
+                    </button>
+                </div>
+
+                <!-- Painel de Pistas -->
+                <div class="bg-slate-950/80 p-3 rounded-2xl border border-slate-900 text-center">
+                    <p class="text-[9px] uppercase text-pink-400 tracking-wider font-semibold">Mensagem das Sombras</p>
+                    <p id="enigma-clue" class="text-xs text-slate-300 mt-1 italic leading-relaxed min-h-[40px] flex items-center justify-center">
+                        "Comece onde a farsa se costura... Toque no primeiro botão de costura ativo para desvendar o mistério."
+                    </p>
+                </div>
+
+                <!-- Grade de Botões de Costura (Puzzles) -->
+                <div class="grid grid-cols-3 gap-4 px-1">
+                    
+                    <!-- Puzzle 1 -->
+                    <button id="btn-puzzle-1" onclick="handleButtonClick(1)" class="sewing-button relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">1º BOTÃO</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-1">✓</div>
+                    </button>
+
+                    <!-- Puzzle 2 -->
+                    <button id="btn-puzzle-2" onclick="handleButtonClick(2)" class="sewing-button locked relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">2º PORTÃO</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-2">✓</div>
+                    </button>
+
+                    <!-- Puzzle 3 -->
+                    <button id="btn-puzzle-3" onclick="handleButtonClick(3)" class="sewing-button locked relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">3º SOMBRAS</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-3">✓</div>
+                    </button>
+
+                    <!-- Puzzle 4 -->
+                    <button id="btn-puzzle-4" onclick="handleButtonClick(4)" class="sewing-button locked relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">4º PEDRA</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-4">✓</div>
+                    </button>
+
+                    <!-- Puzzle 5 -->
+                    <button id="btn-puzzle-5" onclick="handleButtonClick(5)" class="sewing-button locked relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">5º GLOBO</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-5">✓</div>
+                    </button>
+
+                    <!-- Puzzle 6 -->
+                    <button id="btn-puzzle-6" onclick="handleButtonClick(6)" class="sewing-button locked relative aspect-square rounded-full flex flex-col items-center justify-center border-2 border-slate-800">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/60 rounded-full">
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-pink-500/20"></div>
+                        </div>
+                        <span class="invisible-text absolute bottom-1.5 text-[7px] text-emerald-400 font-bold uppercase tracking-widest opacity-0 transition-opacity duration-300">6º ALMAS</span>
+                        <div class="absolute -top-1 -right-1 bg-pink-500 text-white p-0.5 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold opacity-0 transition-opacity" id="badge-6">✓</div>
+                    </button>
+
+                </div>
+
+                <!-- Botão Interativo para Chamar o Gato Preto (IA Chat) -->
+                <div class="w-full flex justify-center mt-1">
+                    <button onclick="openCatChat()" class="px-4 py-2 bg-slate-950/80 border border-indigo-500/30 hover:border-indigo-500/70 rounded-2xl flex items-center gap-2 text-xs font-semibold text-indigo-300 hover:text-indigo-200 transition-all active:scale-95">
+                        <span class="text-lg float-item">🐈‍⬛</span>
+                        <span>Falar com o Gato Preto (IA)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rodapé informativo -->
+            <div class="bg-slate-950/60 p-2 rounded-2xl border border-slate-900 flex flex-col items-center mt-2">
+                <span id="hint-text" class="text-[10px] text-slate-400 text-center italic">"O gato sussurra: Cuidado com os fios da Outra Mãe."</span>
+                <button onclick="resetGame()" class="text-[8px] text-slate-500 hover:text-pink-500 transition-colors uppercase mt-1 tracking-widest font-bold">Reiniciar Jornada</button>
+            </div>
+        </div>
+
+        <!-- ================= TELA 3 - NOSSAS MEMÓRIAS (PÁGINA FINAL) ================= -->
+        <div id="screen-memories" class="absolute inset-0 z-45 hidden bg-[#080914] flex-col justify-between p-5 overflow-hidden">
+            <!-- Cabeçalho do Scrapbook -->
+            <div class="flex justify-between items-center bg-slate-950/80 p-3 rounded-2xl border border-pink-900/30">
+                <div class="flex items-center gap-2">
+                    <span class="text-pink-500 animate-pulse text-lg">🌸</span>
+                    <div>
+                        <h2 class="font-gothic text-sm font-bold text-pink-400">Diário Secreto</h2>
+                        <p class="text-[8px] text-slate-400 tracking-widest uppercase">Nossas Recordações Salvas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <!-- SINAL DE CARTA CLICÁVEL AO AMOR -->
+                    <button onclick="openLoveLetter()" class="relative p-2 bg-gradient-to-br from-pink-500/30 to-rose-600/40 border border-pink-500/50 rounded-xl hover:scale-105 active:scale-95 transition-all text-pink-200 shadow-[0_0_12px_rgba(236,72,153,0.4)]" title="Carta ao Meu Amor">
+                        <span class="text-base animate-bounce block">✉️</span>
+                        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-500"></span>
+                        </span>
+                    </button>
+                    
+                    <button onclick="showAddMemoryForm()" class="px-2.5 py-1.5 bg-pink-600 hover:bg-pink-500 text-white rounded-full text-[9px] font-bold uppercase transition-all shadow-[0_0_10px_rgba(236,72,153,0.3)]">
+                        + Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feed das Fotos Polaroid (Scroll) -->
+            <div id="memories-feed" class="flex-1 overflow-y-auto my-3 px-1 py-1 space-y-4 custom-scroll z-10 relative">
+                <!-- Preenchido dinamicamente por JS -->
+            </div>
+
+            <!-- Modal de Cadastro de Nova Lembrança -->
+            <div id="form-container" class="absolute inset-x-5 bottom-16 bg-[#101124]/98 border border-pink-500/30 p-4 rounded-2xl shadow-2xl z-30 hidden transition-all duration-300">
+                <h4 class="font-gothic text-sm text-pink-400 font-bold mb-2 flex justify-between items-center">
+                    Costurar Nova Memória
+                    <button onclick="hideAddMemoryForm()" class="text-slate-400 hover:text-white text-xs">✕</button>
+                </h4>
+                
+                <div class="space-y-2 text-xs">
+                    <div>
+                        <label class="block text-[10px] uppercase text-slate-400 mb-1">Título do Momento</label>
+                        <input id="mem-title" type="text" placeholder="Ex: Nosso piquenique sob céu cinza" class="w-full bg-slate-950 border border-slate-800 p-2 rounded-lg text-slate-200 focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-[10px] uppercase text-slate-400">A Recordação por Escrito</label>
+                            <!-- Botão Mágico para o Gemini reescrever de forma poética -->
+                            <button onclick="enhanceTextWithGemini()" type="button" class="text-[9px] text-pink-400 hover:text-pink-300 flex items-center gap-1 bg-pink-950/40 px-2 py-0.5 rounded border border-pink-500/20 active:scale-95 transition-all">
+                                🪄 Melhorar com IA
+                            </button>
+                        </div>
+                        <textarea id="mem-desc" rows="3" placeholder="Descreva esse dia especial..." class="w-full bg-slate-950 border border-slate-800 p-2 rounded-lg text-slate-200 focus:outline-none focus:border-pink-500"></textarea>
+                    </div>
+
+                    <!-- Botão de Imagen para gerar representação artística -->
+                    <div class="flex flex-col gap-1.5 border-t border-slate-800/60 pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] text-indigo-300 uppercase font-mono">Gerar Pintura Polaroid?</span>
+                            <span class="text-[8px] text-slate-500">Gera imagem temática no estilo Coraline</span>
+                        </div>
+                        <button id="btn-generate-art" onclick="generatePolaroidArt()" type="button" class="w-full py-2 bg-indigo-950/80 border border-indigo-500/30 text-indigo-200 rounded-lg text-[10px] uppercase font-bold tracking-widest hover:bg-indigo-900/60 transition-all flex items-center justify-center gap-1">
+                            🎨 Materializar Desenho Temático (IA)
+                        </button>
+                        <!-- Preview da Imagem Gerada -->
+                        <div id="ai-img-preview" class="hidden relative w-full h-24 rounded-lg overflow-hidden border border-slate-800 mt-1">
+                            <img id="preview-img-tag" src="" class="w-full h-full object-cover">
+                            <button onclick="clearArtPreview()" class="absolute top-1 right-1 bg-slate-950/80 hover:bg-red-950/85 p-1 rounded-full text-red-400 text-[10px]">✕ Remover</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2">
+                        <button onclick="saveNewMemory()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[10px] uppercase transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                            Salvar no Diário Secreto 🗝️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé do Álbum -->
+            <div class="bg-slate-950/80 p-2.5 rounded-2xl border border-slate-900 flex justify-between items-center mt-2">
+                <span class="text-[9px] text-pink-500/70 font-mono italic font-light">"A pequena porta se fechou para sempre..."</span>
+                <button onclick="resetGame()" class="text-[8px] text-slate-500 hover:text-pink-400 transition-colors uppercase font-bold">Bloquear Portal</button>
+            </div>
+        </div>
+
+        <!-- ================= MODAL DE CARTA AO MEU AMOR (ESPECIAL) ================= -->
+        <div id="modal-love-letter" class="absolute inset-0 z-50 bg-[#06070a]/98 backdrop-blur-md flex flex-col justify-between p-6 hidden">
+            <div class="flex justify-between items-center border-b border-pink-950/60 pb-3">
+                <span class="text-xs uppercase tracking-widest font-mono text-pink-400">Selo das Almas Salvas</span>
+                <button onclick="closeLoveLetter()" class="text-xs text-slate-400 hover:text-white uppercase">Fechar ✕</button>
+            </div>
+
+            <div class="my-auto flex flex-col items-center">
+                <!-- Visual do Lacre de Coração de Botão -->
+                <div class="relative w-16 h-16 flex items-center justify-center bg-pink-900/20 rounded-full border border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.3)] mb-4 animate-pulse">
+                    <span class="text-3xl">💝</span>
+                </div>
+                
+                <h3 class="font-gothic text-lg text-pink-400 font-bold mb-2">Para o Meu Amor Eterno</h3>
+                
+                <!-- Caixa da Carta com Aparência de Papel Antigo Amarelado -->
+                <div class="bg-[#fcf8ed] text-slate-900 min-h-[700px] p-6 rounded-2xl border-2 border-amber-800/30 rotate-1 shadow-2xl max-w-sm relative">
+                    <!-- Detalhe de fita adesiva decorativa -->
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-4 bg-yellow-600/20 backdrop-blur-[1px] -rotate-1"></div>
+                    
+                    <p class="font-handwritten text-2xl leading-relaxed text-left">
+                        Meu amor,<br><br>
+                        Assim como Coraline encontrou o seu verdadeiro lar no fim do túnel, eu encontrei o meu em seu abraço, em seu sorriso, em seu olhar... o seu olhar. <br><br>
+                        Sei que estamos num péssimo momento, mas ainda peço que acredite em mim, acredite em nós. <br>
+                        Com todo o meu coração, eu te amo muito! 🗝️❤️ <br>
+                         
+                    </p>
+                </div>
+            </div>
+
+            <div class="w-full text-center">
+                <p class="text-[9px] text-pink-500/60 uppercase tracking-widest">"Nem a Outra Mãe pode separar o que o amor costurou."</p>
+            </div>
+        </div>
+
+        <!-- ================= MODAL DINÂMICO DE PUZZLES ================= -->
+        <div id="modal-enigma" class="absolute inset-0 z-50 bg-slate-950/98 backdrop-blur-md flex flex-col justify-between p-5 hidden">
+            <!-- Cabeçalho do Enigma -->
+            <div class="flex justify-between items-center">
+                <span id="enigma-number" class="text-[10px] text-pink-400 bg-pink-950/40 px-3 py-1 rounded-full border border-pink-500/20 font-bold uppercase tracking-wider">Puzzle 1</span>
+                <button onclick="closeEnigma()" class="text-xs text-slate-400 hover:text-white uppercase tracking-wider">Fechar ✕</button>
+            </div>
+
+            <!-- Conteúdo de Jogo Próprio de Cada Enigma -->
+            <div class="my-auto flex flex-col items-center justify-center text-center px-1">
+                <h3 id="enigma-title" class="font-gothic text-base text-pink-400 font-bold mb-1">Título do Puzzle</h3>
+                <p id="enigma-desc" class="text-[11px] text-slate-400 max-w-xs leading-relaxed mb-4">Instrução especial de como jogar.</p>
+
+                <!-- CONTAINER DE GAMEPLAY INTERATIVO -->
+                <div id="puzzle-playground" class="w-full flex flex-col items-center justify-center bg-slate-900/60 border border-slate-800/80 p-4 rounded-2xl min-h-[190px] mb-4">
+                    <!-- Elementos injetados por JavaScript dependendo do Puzzle ativo -->
+                </div>
+
+                <!-- Feedback de Erro ou Instrução Adicional -->
+                <p id="enigma-feedback" class="text-[10px] text-red-400 font-semibold tracking-wider opacity-0 transition-opacity duration-200">
+                    O enigma balança... tente outra vez!
+                </p>
+            </div>
+
+            <!-- Pistas especiais da Pedra de Vidro -->
+            <div class="w-full text-center">
+                <p id="enigma-secret-hint" class="text-[9px] text-emerald-400 font-bold tracking-widest uppercase hidden">Dica Revelada pela Pedra Secreta!</p>
+            </div>
+        </div>
+
+        <!-- ================= CHAT OVERLAY COM O GATO PRETO (IA GEMINI) ================= -->
+        <div id="chat-cat" class="absolute inset-0 z-50 bg-[#06070b]/98 backdrop-blur-md flex flex-col justify-between p-5 hidden transition-all duration-300">
+            <!-- Cabeçalho do Chat -->
+            <div class="flex justify-between items-center border-b border-indigo-950/60 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🐈‍⬛</span>
+                    <div>
+                        <h3 class="font-gothic text-sm font-bold text-indigo-400">O Gato Preto</h3>
+                        <p class="text-[8px] text-slate-500 uppercase tracking-widest leading-none">Viajante Silencioso</p>
+                    </div>
+                </div>
+                <button onclick="closeCatChat()" class="text-xs text-slate-400 hover:text-white uppercase">Fechar ✕</button>
+            </div>
+
+            <!-- Janela de Conversa -->
+            <div id="cat-chat-messages" class="flex-1 overflow-y-auto my-3 space-y-3 p-1 custom-scroll text-xs">
+                <!-- Balão Inicial do Gato -->
+                <div class="flex flex-col gap-1 max-w-[85%]">
+                    <span class="text-[8px] text-indigo-400 font-mono">GATO PRETO</span>
+                    <div class="bg-indigo-950/30 border border-indigo-900/40 p-3 rounded-2xl text-indigo-200 leading-relaxed">
+                        "Miau... Você achou que estava só nesse mundo costurado? Eu ando pelas sombras. O que você quer me perguntar sobre esses desafios ou sobre a Outra Mãe?"
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campo de Input -->
+            <div class="flex items-center gap-2 bg-slate-950 p-2 rounded-xl border border-indigo-950/40">
+                <input id="cat-user-input" type="text" placeholder="Pergunte ao gato..." class="flex-1 bg-transparent text-xs text-slate-200 placeholder-slate-500 outline-none px-2" onkeypress="checkCatKeypress(event)">
+                <button onclick="sendMessageToCat()" id="btn-send-cat" class="p-2 bg-indigo-900/50 text-indigo-300 hover:bg-indigo-900 border border-indigo-500/20 rounded-lg text-xs transition-all active:scale-95">
+                    Enviar
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPTS E MECÂNICA DE PUZZLES E APIS ================= -->
+    <script>
+        // Estrutura Principal dos Puzzles
+        const puzzles = {
+            1: {
+                title: "Costura do Botão Espiritual",
+                desc: "Repita a sequência expandida de 5 furos em que a agulha de prata passa para destravar os fios primordiais.",
+                secretHint: "Pista da Pedra: Siga o brilho verde que reverbera de forma espectral sobre os botões. A ordem é mostrada no início de cada tentativa.",
+                setup: function() {
+                    const playArea = document.getElementById('puzzle-playground');
+                    playArea.innerHTML = `
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="grid grid-cols-2 gap-4 bg-slate-950 p-6 rounded-full border-4 border-pink-500/20 relative animate-pulse" id="stitch-button">
+                                <button onclick="clickStitch(1)" class="w-8 h-8 rounded-full bg-slate-800 border-2 border-slate-700 focus:outline-none transition-all active:scale-90" id="hole-1"></button>
+                                <button onclick="clickStitch(2)" class="w-8 h-8 rounded-full bg-slate-800 border-2 border-slate-700 focus:outline-none transition-all active:scale-90" id="hole-2"></button>
+                                <button onclick="clickStitch(3)" class="w-8 h-8 rounded-full bg-slate-800 border-2 border-slate-700 focus:outline-none transition-all active:scale-90" id="hole-3"></button>
+                                <button onclick="clickStitch(4)" class="w-8 h-8 rounded-full bg-slate-800 border-2 border-slate-700 focus:outline-none transition-all active:scale-90" id="hole-4"></button>
+                            </div>
+                            <button onclick="playStitchSequence()" class="px-3 py-1 bg-pink-600/30 border border-pink-500/40 text-[10px] uppercase font-bold tracking-wider rounded-lg hover:bg-pink-500/50">Assistir Sequência</button>
+                        </div>
+                    `;
+                    // Sequência aleatória de 5 passos (Maior dificuldade!)
+                    puzzleState.stitchSequence = [
+                        Math.floor(Math.random() * 4) + 1,
+                        Math.floor(Math.random() * 4) + 1,
+                        Math.floor(Math.random() * 4) + 1,
+                        Math.floor(Math.random() * 4) + 1,
+                        Math.floor(Math.random() * 4) + 1
+                    ];
+                    puzzleState.userStitchInput = [];
+                    setTimeout(playStitchSequence, 500);
+                }
+            },
+            2: {
+                title: "A Precisão dos Tijolos",
+                desc: "Alinhe as corrediças nos encaixes exatos. Uma margem de erro acima do planejado reinicia os pinos da porta de tijolos.",
+                secretHint: "Pista da Pedra: Sintonize com o silêncio da noite... Pino 1 em exatamente 'um quarto' (25%). Pino 2 na beira extrema dos 'três quartos' (75%). Pino 3 repousa delicadamente a exatos 'um décimo' do topo (90%).",
+                setup: function() {
+                    const playArea = document.getElementById('puzzle-playground');
+                    playArea.innerHTML = `
+                        <div class="w-full space-y-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] w-6 text-slate-400 font-mono font-bold">Lacre A</span>
+                                <input type="range" min="0" max="100" value="0" id="tumbler-1" class="w-full accent-pink-500" oninput="checkTumblers()">
+                                <span id="val-1" class="text-[10px] text-pink-400 font-bold w-8">0%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] w-6 text-slate-400 font-mono font-bold">Lacre B</span>
+                                <input type="range" min="0" max="100" value="0" id="tumbler-2" class="w-full accent-pink-500" oninput="checkTumblers()">
+                                <span id="val-2" class="text-[10px] text-pink-400 font-bold w-8">0%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] w-6 text-slate-400 font-mono font-bold">Lacre C</span>
+                                <input type="range" min="0" max="100" value="0" id="tumbler-3" class="w-full accent-pink-500" oninput="checkTumblers()">
+                                <span id="val-3" class="text-[10px] text-pink-400 font-bold w-8">0%</span>
+                            </div>
+                            <div class="text-[10px] text-emerald-400 font-bold hidden text-center" id="lock-ok">✓ Alinhamento Seguro Concluído!</div>
+                        </div>
+                    `;
+                }
+            },
+            3: {
+                title: "Sombras em Mutação",
+                desc: "Guie o Gato (🐈‍⬛) até o portal (🌀). Use a Pedra de Vidro, pois as teias mudam de lugar quando você dá passos na escuridão!",
+                secretHint: "Pista da Pedra: A pedra revela o mapa oculto. A cada passo dado, as duas teias flutuantes mudam ligeiramente as posições. Mantenha o olhar ativo para mapear seu trajeto com segurança!",
+                setup: function() {
+                    puzzleState.catX = 0;
+                    puzzleState.catY = 4;
+                    // Define teias iniciais
+                    puzzleState.obstacles = [
+                        {x: 1, y: 0}, {x: 3, y: 0},
+                        {x: 1, y: 1}, {x: 4, y: 1},
+                        {x: 3, y: 2},
+                        {x: 0, y: 3}, {x: 1, y: 3},
+                        {x: 3, y: 4}
+                    ];
+                    renderShadowMap();
+                }
+            },
+            4: {
+                title: "A Runa Fluida da Alma",
+                desc: "Encontre o símbolo verdadeiro em uma grade maior de marcas. Atenção: a runa real altera sua forma a cada 5 segundos se não visualizada pela pedra!",
+                secretHint: "Pista da Pedra: A pedra de vidro fixa e revela a alma perdida em uma coloração verde brilhante de olho místico (👁️). Se estiver desligada, ela continuará dançando e mudando de lugar entre as 16 marcas.",
+                setup: function() {
+                    const playArea = document.getElementById('puzzle-playground');
+                    playArea.innerHTML = `
+                        <div class="grid grid-cols-4 gap-2 w-full max-w-[260px]" id="runes-grid"></div>
+                    `;
+                    puzzleState.winIndex = Math.floor(Math.random() * 16);
+                    puzzleState.runicSymbols = ["᚛", "᚜", "ᚕ", "ᚖ", "ᚠ", "ᚢ", "ᚦ", "ᚫ", "ᚬ", "ᚮ", "ᚰ", "ᚱ", "ᚴ", "ᛏ", "ᛒ", "ᛗ"];
+                    
+                    renderRunesGrid();
+                    // Intervalo para trocar a runa correta se a pedra estiver inativa (Mais difícil!)
+                    clearInterval(puzzleState.runeInterval);
+                    puzzleState.runeInterval = setInterval(() => {
+                        if (!state.seeingStoneActive && state.selectedStepId === 4) {
+                            puzzleState.winIndex = Math.floor(Math.random() * 16);
+                            renderRunesGrid();
+                        }
+                    }, 4000);
+                }
+            },
+            5: {
+                title: "Ritmo do Vidro Rachado",
+                desc: "Trinque o globo congelado de neve. Acerte a batida de martelar no milissegundo em que o aro se fecha. O tempo acelera a cada acerto!",
+                secretHint: "Pista da Pedra: Domine a cadência mutável. Após cada martelada bem-sucedida, a pulsação fica mais acelerada. Sincronize três vezes seguidas na precisão de luz rosa.",
+                setup: function() {
+                    const playArea = document.getElementById('puzzle-playground');
+                    puzzleState.rhythmCount = 0;
+                    puzzleState.pulseSpeed = 1600; // Velocidade inicial em ms
+                    setupRhythmPlayground();
+                }
+            },
+            6: {
+                title: "A Redenção das Almas",
+                desc: "O portal exige uma união perfeita: combine as 4 crianças fantasmas com seus respectivos pertences terrestres perdidos (8 cartas).",
+                secretHint: "Pista da Pedra: Os fios espectrais se revelam. Menina Doce se conecta ao Anel; Menino Alto se prende à Moeda; Menina Pioneira quer as Asas de Porcelana; o Pequeno Cachorrinho deseja seu Osso Brilhante.",
+                setup: function() {
+                    const playArea = document.getElementById('puzzle-playground');
+                    playArea.innerHTML = `
+                        <div class="grid grid-cols-4 gap-2 w-full max-w-[320px]" id="memory-board"></div>
+                    `;
+                    const board = document.getElementById('memory-board');
+                    const cardsData = [
+                        { id: 1, text: "Menina Doce 👧", pair: "Anel de Costura 💍" },
+                        { id: 2, text: "Menino Alto 👦", pair: "Moeda de Prata 🪙" },
+                        { id: 3, text: "Menina Pioneira 👱‍♀️", pair: "Asas de Boneca 🪽" },
+                        { id: 4, text: "Pequeno Cão 🐶", pair: "Osso de Prata 🦴" },
+                        { id: 5, text: "Anel de Costura 💍", pair: "Menina Doce 👧" },
+                        { id: 6, text: "Moeda de Prata 🪙", pair: "Menino Alto 👦" },
+                        { id: 7, text: "Asas de Boneca 🪽", pair: "Menina Pioneira 👱‍♀️" },
+                        { id: 8, text: "Osso de Prata 🦴", pair: "Pequeno Cão 🐶" }
+                    ];
+                    
+                    cardsData.sort(() => Math.random() - 0.5);
+                    
+                    puzzleState.selectedCards = [];
+                    puzzleState.matchedCount = 0;
+
+                    cardsData.forEach((c, idx) => {
+                        const btn = document.createElement('button');
+                        btn.className = "h-14 text-[8px] font-bold bg-slate-950 border border-slate-800 rounded-xl text-pink-500/0 hover:bg-slate-900 transition-all active:scale-95 flex items-center justify-center p-1 text-center";
+                        btn.innerText = c.text;
+                        btn.id = `mem-card-${idx}`;
+                        btn.onclick = () => flipCard(idx, c);
+                        board.appendChild(btn);
+                    });
+                }
+            }
+        };
+
+        // Estado do Jogo Geral e dos Puzzles
+        let state = {
+            unlocked: false,
+            seeingStoneActive: false,
+            currentEnigmaStep: 1,
+            selectedStepId: null,
+            foundMemoriesCount: 0,
+            audioCtx: null,
+            audioPlaying: false,
+            musicInterval: null,
+            memories: [],
+            currentGeneratedBase64: null
+        };
+
+        let puzzleState = {
+            stitchSequence: [],
+            userStitchInput: [],
+            stitchTimer: null,
+            catX: 0,
+            catY: 4,
+            obstacles: [],
+            rhythmCount: 0,
+            pulseSpeed: 1600,
+            selectedCards: [],
+            matchedCount: 0,
+            winIndex: 0,
+            runicSymbols: [],
+            runeInterval: null
+        };
+
+        function showScreen(screenId) {
+            const screens = {
+                portal: document.getElementById('screen-portal'),
+                otherworld: document.getElementById('screen-otherworld'),
+                memories: document.getElementById('screen-memories')
+            };
+
+            Object.keys(screens).forEach(key => {
+                if (key === screenId) {
+                    screens[key].classList.remove('hidden');
+                } else {
+                    screens[key].classList.add('hidden');
+                }
+            });
+        }
+
+        // Elementos DOM principais
+        const keyItem = document.getElementById('key-item');
+        const lockZone = document.getElementById('lock-zone');
+        const btnSeeingStone = document.getElementById('btn-seeing-stone');
+        const stoneStatusText = document.getElementById('stone-status-text');
+        const soulCount = document.getElementById('soul-count');
+        const soulProgress = document.getElementById('soul-progress');
+        const btnAudio = document.getElementById('btn-audio');
+        const iconMusicOn = document.getElementById('icon-music-on');
+        const iconMusicOff = document.getElementById('icon-music-off');
+        const hintText = document.getElementById('hint-text');
+        const enigmaClue = document.getElementById('enigma-clue');
+        const appContainer = document.getElementById('app-container');
+
+        // ELEMENTOS DO MODAL
+        const modalEnigma = document.getElementById('modal-enigma');
+        const enigmaNumber = document.getElementById('enigma-number');
+        const enigmaTitle = document.getElementById('enigma-title');
+        const enigmaDesc = document.getElementById('enigma-desc');
+        const enigmaFeedback = document.getElementById('enigma-feedback');
+        const enigmaSecretHint = document.getElementById('enigma-secret-hint');
+
+        // ELEMENTOS DE MEMÓRIA
+        const memoriesFeed = document.getElementById('memories-feed');
+        const formContainer = document.getElementById('form-container');
+        const memTitleInput = document.getElementById('mem-title');
+        const memDescInput = document.getElementById('mem-desc');
+        const btnGenerateArt = document.getElementById('btn-generate-art');
+        const aiImgPreview = document.getElementById('ai-img-preview');
+        const previewImgTag = document.getElementById('preview-img-tag');
+
+        function initAudio() {
+            if (!state.audioCtx) {
+                state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSoundTone(freq, time, duration, type = 'sine', volume = 0.15) {
+            if (!state.audioCtx || state.audioCtx.state === 'suspended') return;
+            try {
+                const osc = state.audioCtx.createOscillator();
+                const gain = state.audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, time);
+
+                gain.gain.setValueAtTime(0, time);
+                gain.gain.linearRampToValueAtTime(volume, time + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+                osc.connect(gain);
+                gain.connect(state.audioCtx.destination);
+                osc.start(time);
+                osc.stop(time + duration);
+            } catch(e) {
+                console.log("Erro de áudio sintetizado", e);
+            }
+        }
+
+        // Sintetizador de Som do Gato Preto miando de forma realista
+        function playMeowSound() {
+            initAudio();
+            if (!state.audioCtx || state.audioCtx.state === 'suspended') return;
+            try {
+                const now = state.audioCtx.currentTime;
+                const osc = state.audioCtx.createOscillator();
+                const gain = state.audioCtx.createGain();
+                
+                osc.type = 'triangle';
+                
+                // Curva do pitch característico de m-i-a-u
+                osc.frequency.setValueAtTime(170, now);
+                osc.frequency.exponentialRampToValueAtTime(700, now + 0.14);
+                osc.frequency.exponentialRampToValueAtTime(550, now + 0.35);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.65);
+                
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.12, now + 0.04);
+                gain.gain.linearRampToValueAtTime(0.18, now + 0.2);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+                
+                const filter = state.audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(450, now);
+                filter.frequency.exponentialRampToValueAtTime(1150, now + 0.2);
+                filter.frequency.exponentialRampToValueAtTime(400, now + 0.65);
+                filter.Q.value = 2.4;
+                
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(state.audioCtx.destination);
+                
+                osc.start(now);
+                osc.stop(now + 0.7);
+            } catch(e) {
+                console.log("Erro ao sintetizar miau", e);
+            }
+        }
+
+        // Função especial para fazer o gato "conversar" miando repetidas vezes de forma charmosa
+        function playChatMeowSequence() {
+            let miauCount = 0;
+            const maxMiausa = 3; // Miau miau miau!
+            function triggerNextMeow() {
+                if (miauCount < maxMiausa) {
+                    playMeowSound();
+                    miauCount++;
+                    setTimeout(triggerNextMeow, 320);
+                }
+            }
+            triggerNextMeow();
+        }
+
+        const melodyNotes = [
+            440, 494, 523, 587, 523, 494, 440, 392,
+            440, 440, 523, 494, 392, 440, 440
+        ];
+
+        function startLullaby() {
+            initAudio();
+            if (state.audioCtx.state === 'suspended') {
+                state.audioCtx.resume();
+            }
+            let index = 0;
+            state.audioPlaying = true;
+            iconMusicOn.classList.remove('hidden');
+            iconMusicOff.classList.add('hidden');
+
+            function loop() {
+                if (!state.audioPlaying) return;
+                const note = melodyNotes[index % melodyNotes.length];
+                const detune = (Math.random() - 0.5) * 4; 
+                playSoundTone(note + detune, state.audioCtx.currentTime, 1.5, 'sine', 0.12);
+                index++;
+                state.musicInterval = setTimeout(loop, 800 + Math.random() * 150);
+            }
+            loop();
+        }
+
+        function stopLullaby() {
+            state.audioPlaying = false;
+            clearTimeout(state.musicInterval);
+            iconMusicOn.classList.add('hidden');
+            iconMusicOff.classList.remove('hidden');
+        }
+
+        btnAudio.addEventListener('click', () => {
+            if (state.audioPlaying) {
+                stopLullaby();
+            } else {
+                startLullaby();
+            }
+        });
+
+        keyItem.addEventListener('click', () => {
+            lockZone.classList.add('glow-pink', 'scale-110');
+            keyItem.classList.add('scale-75', 'opacity-50');
+            
+            initAudio();
+            if (state.audioCtx && state.audioCtx.state === 'suspended') {
+                state.audioCtx.resume();
+            }
+            
+            setTimeout(() => {
+                if (state.audioCtx) {
+                    const now = state.audioCtx.currentTime;
+                    playSoundTone(200, now, 0.6, 'sawtooth', 0.08);
+                    playSoundTone(400, now + 0.15, 0.8, 'sine', 0.15);
+                }
+            }, 100);
+
+            setTimeout(() => {
+                showScreen('otherworld');
+                state.unlocked = true;
+                startLullaby();
+                updatePuzzleUI();
+            }, 800);
+        });
+
+        // Ativação da Pedra de Vidro
+        btnSeeingStone.addEventListener('click', () => {
+            state.seeingStoneActive = !state.seeingStoneActive;
+            const invisibleTexts = document.querySelectorAll('.invisible-text');
+
+            if (state.seeingStoneActive) {
+                appContainer.classList.add('seeing-stone-active');
+                btnSeeingStone.classList.add('glow-green', 'bg-emerald-950/80');
+                stoneStatusText.textContent = "Olhar Secreto Ativo";
+                stoneStatusText.classList.add('text-emerald-300', 'font-bold');
+                hintText.textContent = "A Pedra Secreta revela fendas e dicas impossíveis de ver no escuro!";
+                
+                if (state.audioCtx) {
+                    playSoundTone(800, state.audioCtx.currentTime, 0.5, 'sine', 0.1);
+                }
+                invisibleTexts.forEach(el => el.style.opacity = '1');
+            } else {
+                appContainer.classList.remove('seeing-stone-active');
+                btnSeeingStone.classList.remove('glow-green', 'bg-emerald-950/80');
+                stoneStatusText.textContent = "Revelar Pistas Ocultas";
+                stoneStatusText.classList.remove('text-emerald-300', 'font-bold');
+                invisibleTexts.forEach(el => el.style.opacity = '0');
+            }
+
+            if (state.selectedStepId === 3) {
+                renderShadowMap();
+            } else if (state.selectedStepId === 4) {
+                applyStoneToRune();
+            }
+            applyStoneHint();
+        });
+
+        function applyStoneHint() {
+            if (state.selectedStepId) {
+                if (state.seeingStoneActive) {
+                    enigmaSecretHint.classList.remove('hidden');
+                    enigmaSecretHint.textContent = puzzles[state.selectedStepId].secretHint;
+                } else {
+                    enigmaSecretHint.classList.add('hidden');
+                }
+            }
+        }
+
+        function updatePuzzleUI() {
+            soulCount.textContent = state.foundMemoriesCount;
+            soulProgress.textContent = `${state.foundMemoriesCount}/6`;
+
+            const puzzleClues = {
+                1: "O gato diz: 'Encontre o objeto que Wybie lhe deu no início de toda essa história...'.",
+                2: "Atrás do papel de parede rasgado da sala... o que havia além daquela parede de tijolos?",
+                3: "Ajude o gato preto a atravessar com segurança as sombras mutáveis do jardim.",
+                4: "As atrizes lhe deram um doce de caramelo de proteção... olhe através do furo da pedra para travar a marca.",
+                5: "Seus verdadeiros pais gritam por ajuda dentro do vidro frio e nevado sob a lareira rítmica.",
+                6: "O momento da libertação: associe as 4 almas trancadas aos seus objetos terrestres favoritos."
+            };
+
+            if (state.currentEnigmaStep <= 6) {
+                enigmaClue.textContent = `"${puzzleClues[state.currentEnigmaStep]}"`;
+            } else {
+                enigmaClue.textContent = `"Você libertou todas as almas perdidas! O portal definitivo está aberto no álbum de memórias..."`;
+            }
+
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`btn-puzzle-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                if (!btn) continue;
+
+                if (i < state.currentEnigmaStep) {
+                    btn.classList.remove('locked');
+                    if (badge) badge.classList.remove('opacity-0');
+                    btn.style.boxShadow = "0 0 12px rgba(236, 72, 153, 0.5)";
+                    btn.style.borderColor = "#ec4899";
+                } else if (i === state.currentEnigmaStep) {
+                    btn.classList.remove('locked');
+                    if (badge) badge.classList.add('opacity-0');
+                    btn.style.boxShadow = "0 0 15px rgba(52, 211, 153, 0.4)";
+                    btn.style.borderColor = "#10b981";
+                } else {
+                    btn.classList.add('locked');
+                    if (badge) badge.classList.add('opacity-0');
+                }
+            }
+        }
+
+        function handleButtonClick(id) {
+            if (id > state.currentEnigmaStep) {
+                showWrongOrderClue();
+                return;
+            }
+            openEnigmaModal(id);
+        }
+
+        function showWrongOrderClue() {
+            if (state.audioCtx) {
+                playSoundTone(150, state.audioCtx.currentTime, 0.4, 'triangle', 0.1);
+            }
+            hintText.textContent = "A Outra Mãe bloqueou esse botão. Resolva o desafio ativo primeiro!";
+            hintText.classList.add('text-red-400');
+            setTimeout(() => {
+                hintText.classList.remove('text-red-400');
+                hintText.textContent = "O gato sussurra: Siga o rastro dos fios de lã.";
+            }, 1800);
+        }
+
+        function openEnigmaModal(id) {
+            state.selectedStepId = id;
+            const p = puzzles[id];
+            if (!p) return;
+
+            enigmaNumber.textContent = `Puzzle ${id}/6`;
+            enigmaTitle.textContent = p.title;
+            enigmaDesc.textContent = p.desc;
+            enigmaFeedback.classList.add('opacity-0');
+
+            p.setup();
+            applyStoneHint();
+
+            modalEnigma.classList.remove('hidden');
+        }
+
+        function closeEnigma() {
+            modalEnigma.classList.add('hidden');
+            state.selectedStepId = null;
+            clearInterval(puzzleState.runeInterval);
+        }
+
+        function triggerErrorFeedback() {
+            if (state.audioCtx) {
+                playSoundTone(130, state.audioCtx.currentTime, 0.5, 'sawtooth', 0.12);
+            }
+            enigmaFeedback.textContent = "Algo parece errado... os botões rangem.";
+            enigmaFeedback.classList.remove('opacity-0');
+            enigmaFeedback.classList.add('opacity-100');
+            setTimeout(() => {
+                enigmaFeedback.classList.remove('opacity-100');
+                enigmaFeedback.classList.add('opacity-0');
+            }, 1500);
+        }
+
+        function triggerWinFeedback() {
+            if (state.audioCtx) {
+                const now = state.audioCtx.currentTime;
+                playSoundTone(440, now, 0.3, 'sine', 0.1);
+                playSoundTone(554, now + 0.1, 0.3, 'sine', 0.1);
+                playSoundTone(659, now + 0.2, 0.5, 'sine', 0.12);
+            }
+
+            if (state.selectedStepId === state.currentEnigmaStep) {
+                state.foundMemoriesCount++;
+                state.currentEnigmaStep++;
+                updatePuzzleUI();
+            }
+
+            setTimeout(() => {
+                closeEnigma();
+                checkVictory();
+            }, 800);
+        }
+
+        // --- PUZZLE 1: COSTURA ---
+        function playStitchSequence() {
+            let step = 0;
+            function flash() {
+                if (step >= puzzleState.stitchSequence.length) return;
+                const holeId = `hole-${puzzleState.stitchSequence[step]}`;
+                const btn = document.getElementById(holeId);
+                if (btn) {
+                    btn.classList.add('bg-pink-500', 'scale-110');
+                    if (state.audioCtx) {
+                        playSoundTone(300 + (puzzleState.stitchSequence[step] * 50), state.audioCtx.currentTime, 0.3, 'sine', 0.15);
+                    }
+                    setTimeout(() => {
+                        btn.classList.remove('bg-pink-500', 'scale-110');
+                        step++;
+                        setTimeout(flash, 300);
+                    }, 250);
+                }
+            }
+            flash();
+        }
+
+        function clickStitch(num) {
+            puzzleState.userStitchInput.push(num);
+            const clickId = `hole-${num}`;
+            const btn = document.getElementById(clickId);
+            if (btn) {
+                btn.classList.add('bg-cyan-500');
+                if (state.audioCtx) {
+                    playSoundTone(300 + (num * 50), state.audioCtx.currentTime, 0.2, 'sine', 0.1);
+                }
+                setTimeout(() => btn.classList.remove('bg-cyan-500'), 150);
+            }
+
+            if (puzzleState.userStitchInput.length === puzzleState.stitchSequence.length) {
+                const isCorrect = puzzleState.userStitchInput.every((val, idx) => val === puzzleState.stitchSequence[idx]);
+                if (isCorrect) {
+                    triggerWinFeedback();
+                } else {
+                    triggerErrorFeedback();
+                    puzzleState.userStitchInput = [];
+                }
+            }
+        }
+
+        // --- PUZZLE 2: SLIDERS ---
+        function checkTumblers() {
+            const t1 = parseInt(document.getElementById('tumbler-1').value);
+            const t2 = parseInt(document.getElementById('tumbler-2').value);
+            const t3 = parseInt(document.getElementById('tumbler-3').value);
+
+            document.getElementById('val-1').textContent = `${t1}%`;
+            document.getElementById('val-2').textContent = `${t2}%`;
+            document.getElementById('val-3').textContent = `${t3}%`;
+
+            // Precisão maior exigida para celular (Margem estreita de 4% de erro permitida)
+            const ok1 = Math.abs(t1 - 25) <= 4;
+            const ok2 = Math.abs(t2 - 75) <= 4;
+            const ok3 = Math.abs(t3 - 90) <= 4;
+
+            if (ok1 && ok2 && ok3) {
+                document.getElementById('lock-ok').classList.remove('hidden');
+                triggerWinFeedback();
+            } else {
+                document.getElementById('lock-ok').classList.add('hidden');
+            }
+        }
+
+        // --- PUZZLE 3: LABIRINTO COM MOVIMENTO DINÂMICO ---
+        function renderShadowMap() {
+            const playArea = document.getElementById('puzzle-playground');
+            playArea.innerHTML = `
+                <div class="flex flex-col items-center gap-3 w-full">
+                    <div class="grid grid-cols-5 gap-1.5 bg-slate-950 p-2 rounded-2xl border border-slate-800" id="shadow-grid"></div>
+                    <div class="flex gap-2 justify-center">
+                        <button onclick="moveCat('C')" class="p-2.5 bg-slate-800 border border-slate-750 text-xs rounded-lg font-bold font-mono">▲ Cima</button>
+                    </div>
+                    <div class="flex gap-2 justify-center">
+                        <button onclick="moveCat('E')" class="p-2.5 bg-slate-800 border border-slate-750 text-xs rounded-lg font-bold font-mono">◀ Esq</button>
+                        <button onclick="moveCat('B')" class="p-2.5 bg-slate-800 border border-slate-750 text-xs rounded-lg font-bold font-mono">▼ Baixo</button>
+                        <button onclick="moveCat('D')" class="p-2.5 bg-slate-800 border border-slate-750 text-xs rounded-lg font-bold font-mono">Dir ▶</button>
+                    </div>
+                </div>
+            `;
+
+            const grid = document.getElementById('shadow-grid');
+            grid.innerHTML = '';
+
+            for (let y = 0; y < 5; y++) {
+                for (let x = 0; x < 5; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = "w-8 h-8 rounded-md border flex items-center justify-center transition-all duration-300 relative ";
+                    
+                    const isObstacle = puzzleState.obstacles.some(o => o.x === x && o.y === y);
+
+                    if (isObstacle) {
+                        cell.className += "border-slate-900 bg-slate-950";
+                        if (state.seeingStoneActive) {
+                            cell.innerHTML = `<span class="text-emerald-400 font-bold text-xs">🕸️</span>`;
+                            cell.classList.add('border-emerald-500/40', 'bg-emerald-950/20');
+                        } else {
+                            cell.innerHTML = ``;
+                        }
+                    } else {
+                        cell.className += "border-slate-850 bg-slate-900/40";
+                    }
+
+                    if (puzzleState.catX === x && puzzleState.catY === y) {
+                        cell.innerHTML = `<span class="text-lg z-10 animate-pulse">🐈‍⬛</span>`;
+                    }
+
+                    if (x === 4 && y === 0) {
+                        cell.innerHTML = `<span class="text-sm">🌀</span>`;
+                        cell.classList.add('border-indigo-500/40', 'bg-indigo-950/20');
+                    }
+
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function moveCat(direction) {
+            let nextX = puzzleState.catX;
+            let nextY = puzzleState.catY;
+
+            if (direction === 'C') nextY--;
+            if (direction === 'B') nextY++;
+            if (direction === 'E') nextX--;
+            if (direction === 'D') nextX++;
+
+            if (nextX < 0 || nextX > 4 || nextY < 0 || nextY > 4) {
+                triggerErrorFeedback();
+                return;
+            }
+
+            const hitObstacle = puzzleState.obstacles.some(o => o.x === nextX && o.y === nextY);
+
+            if (hitObstacle) {
+                triggerErrorFeedback();
+                // Retorna ao início se bater
+                puzzleState.catX = 0;
+                puzzleState.catY = 4;
+                shuffleObstacles();
+                renderShadowMap();
+                return;
+            }
+
+            // Move gato
+            puzzleState.catX = nextX;
+            puzzleState.catY = nextY;
+            
+            // Cada passo do gato rotaciona as teias em locais próximos para dinamismo (Mais difícil!)
+            shuffleObstacles();
+
+            if (state.audioCtx) {
+                playSoundTone(220 + (nextX * 40) + (nextY * 40), state.audioCtx.currentTime, 0.2, 'sine', 0.1);
+            }
+
+            renderShadowMap();
+
+            if (puzzleState.catX === 4 && puzzleState.catY === 0) {
+                triggerWinFeedback();
+            }
+        }
+
+        // Faz com que as teias se mexam de lugar, mas garantindo que o início e o fim fiquem livres
+        function shuffleObstacles() {
+            const list = [
+                {x: 1, y: 0}, {x: 3, y: 0},
+                {x: 1, y: 1}, {x: 4, y: 1},
+                {x: 3, y: 2},
+                {x: 0, y: 3}, {x: 1, y: 3},
+                {x: 3, y: 4}
+            ];
+            // Bagunça as coordenadas ligeiramente para testar o jogador atento
+            puzzleState.obstacles = list.map(o => {
+                let randomOffset = (Math.random() > 0.6) ? (Math.random() > 0.5 ? 1 : -1) : 0;
+                let newX = Math.min(Math.max(o.x + randomOffset, 0), 4);
+                // Previne travar as casas inicial (0,4) e final (4,0)
+                if ((newX === 0 && o.y === 4) || (newX === 4 && o.y === 0)) {
+                    return o;
+                }
+                return { x: newX, y: o.y };
+            });
+        }
+
+        // --- PUZZLE 4: RUNAS ---
+        function renderRunesGrid() {
+            const grid = document.getElementById('runes-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 16; i++) {
+                const btn = document.createElement('button');
+                btn.className = "p-3 bg-slate-950 border border-slate-850 rounded-xl text-sm font-mono transition-all text-slate-500 active:scale-90 flex items-center justify-center min-h-[44px]";
+                btn.innerText = puzzleState.runicSymbols[i % puzzleState.runicSymbols.length];
+                
+                if (i === puzzleState.winIndex) {
+                    btn.id = "winner-rune";
+                    btn.onclick = () => selectRune(true);
+                } else {
+                    btn.onclick = () => selectRune(false);
+                }
+                grid.appendChild(btn);
+            }
+            applyStoneToRune();
+        }
+
+        function applyStoneToRune() {
+            const winRune = document.getElementById('winner-rune');
+            if (winRune) {
+                if (state.seeingStoneActive) {
+                    winRune.classList.add('border-emerald-500', 'bg-emerald-950/40', 'text-emerald-300', 'scale-105');
+                    winRune.innerHTML = `<span class="text-emerald-400">👁️</span>`;
+                } else {
+                    winRune.classList.remove('border-emerald-500', 'bg-emerald-950/40', 'text-emerald-300', 'scale-105');
+                    winRune.innerText = "᚛";
+                }
+            }
+        }
+
+        function selectRune(isWinner) {
+            if (isWinner) {
+                clearInterval(puzzleState.runeInterval);
+                triggerWinFeedback();
+            } else {
+                triggerErrorFeedback();
+            }
+        }
+
+        // --- PUZZLE 5: GLOBO COM VELOCIDADE CRESCENTE ---
+        function setupRhythmPlayground() {
+            const playArea = document.getElementById('puzzle-playground');
+            playArea.innerHTML = `
+                <div class="flex flex-col items-center gap-3 w-full">
+                    <div class="relative w-24 h-24 rounded-full border-4 border-cyan-400 bg-cyan-950/20 flex items-center justify-center overflow-hidden">
+                        <span class="text-3xl" id="globe-parent-icon">⛄</span>
+                        <div class="absolute inset-2 border-2 border-dashed border-pink-400 rounded-full" id="pulse-indicator"></div>
+                    </div>
+                    <div class="text-[10px] text-slate-400">Rachaduras no Globo: <span id="rhythm-hits" class="font-bold text-cyan-400">0/3</span></div>
+                    <button onclick="hitRhythm()" class="w-full py-2.5 bg-gradient-to-r from-pink-600 to-indigo-600 rounded-xl text-xs uppercase font-bold tracking-widest hover:brightness-110 active:scale-95 transition-all">MARTELAR 🔨</button>
+                </div>
+            `;
+            triggerRhythmPulseLoop();
+        }
+
+        function triggerRhythmPulseLoop() {
+            const ind = document.getElementById('pulse-indicator');
+            if (!ind) return;
+            ind.classList.remove('rhythm-ring-active');
+            void ind.offsetWidth; // Força reflow
+            ind.classList.add('rhythm-ring-active');
+            ind.style.animationDuration = `${puzzleState.pulseSpeed}ms`;
+        }
+
+        function hitRhythm() {
+            const now = Date.now();
+            const timeInAnim = now % puzzleState.pulseSpeed;
+            
+            // Margem apertada proporcional à velocidade corrente
+            const threshold = puzzleState.pulseSpeed * 0.18; 
+            const isNearTarget = (timeInAnim < threshold || timeInAnim > (puzzleState.pulseSpeed - threshold));
+            
+            if (isNearTarget) {
+                puzzleState.rhythmCount++;
+                document.getElementById('rhythm-hits').textContent = `${puzzleState.rhythmCount}/3`;
+                
+                const icons = ["⛄", "❄️", "🧊", "🔓"];
+                document.getElementById('globe-parent-icon').textContent = icons[puzzleState.rhythmCount] || "⛄";
+
+                if (state.audioCtx) {
+                    playSoundTone(600, state.audioCtx.currentTime, 0.2, 'triangle', 0.15);
+                }
+
+                if (puzzleState.rhythmCount >= 3) {
+                    triggerWinFeedback();
+                } else {
+                    // Acelera a pulsação para o próximo round (Fica mais difícil!)
+                    puzzleState.pulseSpeed -= 150;
+                    triggerRhythmPulseLoop();
+                }
+            } else {
+                triggerErrorFeedback();
+                // Reinicia velocidade e progresso de batida se errar feio
+                puzzleState.rhythmCount = 0;
+                puzzleState.pulseSpeed = 1600;
+                document.getElementById('rhythm-hits').textContent = `0/3`;
+                triggerRhythmPulseLoop();
+            }
+        }
+
+        // --- PUZZLE 6: MEMORIA ---
+        function flipCard(idx, card) {
+            const btn = document.getElementById(`mem-card-${idx}`);
+            if (!btn || puzzleState.selectedCards.length >= 2 || btn.classList.contains('pointer-events-none')) return;
+
+            btn.classList.remove('text-pink-500/0');
+            btn.classList.add('text-pink-400', 'bg-pink-950/20', 'border-pink-500/30');
+
+            if (state.audioCtx) {
+                playSoundTone(400, state.audioCtx.currentTime, 0.2, 'sine', 0.1);
+            }
+
+            puzzleState.selectedCards.push({ index: idx, data: card });
+
+            if (puzzleState.selectedCards.length === 2) {
+                const [c1, c2] = puzzleState.selectedCards;
+
+                if (c1.data.pair === c2.data.text) {
+                    setTimeout(() => {
+                        const b1 = document.getElementById(`mem-card-${c1.index}`);
+                        const b2 = document.getElementById(`mem-card-${c2.index}`);
+                        b1.className = "h-14 text-[8px] font-bold bg-emerald-950/30 border border-emerald-500 text-emerald-300 pointer-events-none flex items-center justify-center p-1 text-center";
+                        b2.className = "h-14 text-[8px] font-bold bg-emerald-950/30 border border-emerald-500 text-emerald-300 pointer-events-none flex items-center justify-center p-1 text-center";
+
+                        if (state.audioCtx) {
+                            playSoundTone(600, state.audioCtx.currentTime, 0.4, 'sine', 0.12);
+                        }
+
+                        puzzleState.selectedCards = [];
+                        puzzleState.matchedCount++;
+
+                        if (puzzleState.matchedCount >= 4) { // São 4 pares agora!
+                            triggerWinFeedback();
+                        }
+                    }, 400);
+                } else {
+                    setTimeout(() => {
+                        const b1 = document.getElementById(`mem-card-${c1.index}`);
+                        const b2 = document.getElementById(`mem-card-${c2.index}`);
+                        b1.classList.add('text-pink-500/0');
+                        b1.classList.remove('text-pink-400', 'bg-pink-950/20', 'border-pink-500/30');
+                        b2.classList.add('text-pink-500/0');
+                        b2.classList.remove('text-pink-400', 'bg-pink-950/20', 'border-pink-500/30');
+                        
+                        triggerErrorFeedback();
+                        puzzleState.selectedCards = [];
+                    }, 800);
+                }
+            }
+        }
+
+        // ================= INTEGRAÇÃO COM A API DO GEMINI & IMAGEN ================= -->
+
+        // Função Genérica para requisitar o Gemini (Modelo de Texto)
+        async function callGemini(userPrompt, systemInstructionText = "") {
+            const apiKey = ""; // Canvas preenche o valor em tempo de execução
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }]
+            };
+
+            if (systemInstructionText) {
+                payload.systemInstruction = {
+                    parts: [{ text: systemInstructionText }]
+                };
+            }
+
+            // Tratamento de retry exponencial em caso de throttling
+            let retries = 5;
+            let delay = 1000;
+            while (retries > 0) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error("Erro de requisição Gemini");
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "As sombras se recusam a falar agora.";
+                } catch (e) {
+                    retries--;
+                    if (retries === 0) throw e;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // Backoff exponencial
+                }
+            }
+        }
+
+        // Geração de imagens com Imagen 4.0
+        async function callImagen(promptText) {
+            const apiKey = ""; // Canvas injetará a chave em tempo de execução
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+
+            const payload = {
+                instances: [{ prompt: promptText }],
+                parameters: { "sampleCount": 1 }
+            };
+
+            let retries = 5;
+            let delay = 1000;
+            while (retries > 0) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error("Erro de requisição Imagen");
+                    const result = await response.json();
+                    if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                        return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    }
+                    throw new Error("Geração de imagem sem resultados válidos.");
+                } catch (e) {
+                    retries--;
+                    if (retries === 0) throw e;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // --- SISTEMA DE DIÁLOGO IA DO GATO PRETO ---
+        const chatCat = document.getElementById('chat-cat');
+        const catChatMessages = document.getElementById('cat-chat-messages');
+        const catUserInput = document.getElementById('cat-user-input');
+        const btnSendCat = document.getElementById('btn-send-cat');
+
+        function openCatChat() {
+            chatCat.classList.remove('hidden');
+            playChatMeowSequence(); // Gato cumprimenta miando!
+        }
+
+        function closeCatChat() {
+            chatCat.classList.add('hidden');
+        }
+
+        function checkCatKeypress(e) {
+            if (e.key === 'Enter') {
+                sendMessageToCat();
+            }
+        }
+
+        async function sendMessageToCat() {
+            const text = catUserInput.value.trim();
+            if (!text) return;
+
+            // Adiciona a mensagem do usuário na tela
+            appendChatMessage("VOCÊ", text, "bg-slate-900 border border-slate-800 text-slate-300");
+            catUserInput.value = "";
+            catUserInput.disabled = true;
+            btnSendCat.disabled = true;
+
+            // Balão de loading temporário
+            const loadingBubble = appendChatMessage("GATO PRETO", "Pensando nas sombras e sussurrando...", "bg-indigo-950/20 text-indigo-400/70 italic typing-cursor");
+
+            // Som de miau intermitente simulando a digitação/processamento do gato inteligente
+            const typingMeowInterval = setInterval(playMeowSound, 400);
+
+            try {
+                const activePuzzleName = state.currentEnigmaStep <= 6 ? puzzles[state.currentEnigmaStep].title : "Nenhum (Todos concluídos!)";
+                const systemPrompt = `Você é o Gato Preto do universo de Coraline de Neil Gaiman. 
+                Você é sábio, independente e sarcástico. Você fala português brasileiro.
+                Suas respostas devem ser curtas (no máximo 3 linhas), poéticas, enigmáticas e românticas.
+                Sempre comece ou termine suas frases miando: escreva literalmente "Miau" ou "Miau miau..." nas mensagens!
+                Você sabe que o usuário está jogando um jogo no celular. O puzzle ativo no momento é: "${activePuzzleName}". Se o usuário pedir socorro, dê uma dica enigmática e charmosa sem entregar de forma direta.`;
+
+                const aiResponse = await callGemini(text, systemPrompt);
+                
+                clearInterval(typingMeowInterval);
+                loadingBubble.remove();
+                
+                // Insere resposta final do felino
+                appendChatMessage("GATO PRETO", aiResponse, "bg-indigo-950/30 border border-indigo-900/40 text-indigo-200");
+                
+                // Toca sequência de miau no fim
+                playChatMeowSequence();
+            } catch (error) {
+                clearInterval(typingMeowInterval);
+                loadingBubble.remove();
+                appendChatMessage("GATO PRETO", "Miau... Fui bloqueado pelas teias da Outra Mãe. Tente me chamar de novo.", "bg-red-950/20 text-red-400 border border-red-900/40");
+            } finally {
+                catUserInput.disabled = false;
+                btnSendCat.disabled = false;
+                catUserInput.focus();
+            }
+        }
+
+        function appendChatMessage(sender, text, classes) {
+            const wrap = document.createElement('div');
+            wrap.className = "flex flex-col gap-1 max-w-[85%] self-start";
+            if (sender === "VOCÊ") {
+                wrap.className += " ml-auto items-end";
+            }
+            
+            const senderLabel = document.createElement('span');
+            senderLabel.className = `text-[8px] font-mono ${sender === 'VOCÊ' ? 'text-pink-400' : 'text-indigo-400'}`;
+            senderLabel.textContent = sender;
+
+            const box = document.createElement('div');
+            box.className = `p-3 rounded-2xl leading-relaxed ${classes}`;
+            box.textContent = text;
+
+            wrap.appendChild(senderLabel);
+            wrap.appendChild(box);
+            catChatMessages.appendChild(wrap);
+            catChatMessages.scrollTop = catChatMessages.scrollHeight;
+
+            return wrap;
+        }
+
+        // --- ENHANCE TEXT COM GEMINI (MEMÓRIAS) ---
+        async function enhanceTextWithGemini() {
+            const desc = memDescInput.value.trim();
+            if (!desc) {
+                hintText.textContent = "Digite alguma coisa na recordação antes de invocar a mágica!";
+                return;
+            }
+
+            const origLabel = "🪄 Melhorar com IA";
+            const btn = event.target;
+            btn.textContent = "🔮 Tecendo feitiço...";
+            btn.disabled = true;
+
+            const systemInstruction = `Você é um refinador de textos que escreve exatamente no estilo poético e misterioso de Neil Gaiman no livro Coraline. 
+            Sua missão é reescrever a memória carinhosa do usuário de modo poético, com traços góticos e doces.
+            Mantenha no máximo 3 frases curtas e acolhedoras em português.`;
+
+            try {
+                const enhancedText = await callGemini(`Refine com romance e mistério esta lembrança: "${desc}"`, systemInstruction);
+                memDescInput.value = enhancedText.replace(/"/g, "");
+            } catch (err) {
+                console.error(err);
+                hintText.textContent = "A agulha quebrou... tente novamente reescrever.";
+            } finally {
+                btn.textContent = origLabel;
+                btn.disabled = false;
+            }
+        }
+
+        // --- GERAÇÃO DE IMAGENS DE MEMÓRIA COM IMAGEN 4.0 ---
+        async function generatePolaroidArt() {
+            const title = memTitleInput.value.trim();
+            const desc = memDescInput.value.trim();
+
+            if (!title && !desc) {
+                hintText.textContent = "Diga o que quer ver desenhado fornecendo um título ou descrição!";
+                return;
+            }
+
+            const queryPrompt = `${title}. ${desc}`;
+            const origLabel = "🎨 Materializar Desenho Temático (IA)";
+            btnGenerateArt.textContent = "🕷️ Fiando aquarela sombria...";
+            btnGenerateArt.disabled = true;
+
+            const finalPrompt = `A stylized, moody, dark fantasy watercolor sketch of "${queryPrompt}" in the whimsical and creepy artistic style of the movie Coraline, vintage stop-motion textures, gothic illustration, soft vignette, shades of indigo and pale pink, high quality graphic drawing.`;
+
+            try {
+                const base64Url = await callImagen(finalPrompt);
+                state.currentGeneratedBase64 = base64Url;
+                
+                previewImgTag.src = base64Url;
+                aiImgPreview.classList.remove('hidden');
+            } catch (error) {
+                console.error(error);
+                hintText.textContent = "A névoa impediu a imagem de se formar. Tente de novo!";
+            } finally {
+                btnGenerateArt.textContent = origLabel;
+                btnGenerateArt.disabled = false;
+            }
+        }
+
+        function clearArtPreview() {
+            state.currentGeneratedBase64 = null;
+            previewImgTag.src = "";
+            aiImgPreview.classList.add('hidden');
+        }
+
+        // ================= GERENCIAMENTO DO ÁLBUM DE MEMÓRIAS ================= -->
+        const defaultMemories = [
+            {
+                id: 1,
+                title: "Nossa Primeira Jornada",
+                desc: "Abri a porta do Tinder, e descobri um mundo fantástico com você. Você é a única que tem a chave do meu coração, meu bem.",
+                date: "Costura Eterna",
+                icon: "🗝️",
+                img: null
+            },
+            {
+                id: 2,
+                title: "Olhar Através do Furo",
+                desc: "Quando tudo parece confuso, olho para nossas fotos, para nossas memórias e lembro de todos os momentos que tivemos juntos",
+                date: "Segredo do Gato",
+                icon: "👁️",
+                img: null
+            }
+        ];
+
+        function checkVictory() {
+            if (state.currentEnigmaStep > 6) {
+                setTimeout(() => {
+                    if (state.audioCtx) {
+                        const now = state.audioCtx.currentTime;
+                        playSoundTone(440, now, 0.4, 'sine', 0.1);
+                        playSoundTone(554, now + 0.15, 0.4, 'sine', 0.1);
+                        playSoundTone(659, now + 0.3, 0.4, 'sine', 0.1);
+                        playSoundTone(880, now + 0.45, 1.0, 'sine', 0.15);
+                    }
+
+                    showScreen('memories');
+                    renderMemories();
+                }, 400);
+            }
+        }
+
+        function renderMemories() {
+            memoriesFeed.innerHTML = '';
+            const saved = localStorage.getItem('coraline_memories_v3');
+            if (saved) {
+                state.memories = JSON.parse(saved);
+            } else {
+                state.memories = [...defaultMemories];
+                localStorage.setItem('coraline_memories_v3', JSON.stringify(state.memories));
+            }
+
+            if (state.memories.length === 0) {
+                memoriesFeed.innerHTML = `
+                    <div class="text-center p-8 bg-slate-900/30 rounded-2xl border border-slate-800/80">
+                        <span class="text-3xl">🕸️</span>
+                        <p class="text-xs text-slate-400 mt-2 font-light">Seu scrapbook está vazio... Costure memórias de momentos inesquecíveis.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            state.memories.forEach((mem, index) => {
+                const card = document.createElement('div');
+                const rotate = (index % 2 === 0) ? 'rotate-1' : '-rotate-1';
+                card.className = `bg-[#0c0d1e] border-2 border-slate-900 p-4 rounded-2xl shadow-lg relative transform ${rotate} flex flex-col gap-2 overflow-hidden`;
+                
+                const imageSectionHtml = mem.img ? `
+                    <div class="w-full h-36 rounded-lg overflow-hidden border border-slate-950/80 mb-2 relative">
+                        <img src="${mem.img}" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="absolute top-2 right-2 flex items-center justify-center w-5 h-5 rounded-full bg-slate-950 border border-pink-500/30">
+                        <div class="grid grid-cols-2 gap-0.5">
+                            <div class="w-1 h-1 rounded-full bg-pink-500"></div>
+                            <div class="w-1 h-1 rounded-full bg-pink-500"></div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-1 left-4 w-10 h-3 tape-effect"></div>
+
+                    ${imageSectionHtml}
+
+                    <div class="flex items-start gap-3 mt-1">
+                        <span class="text-2xl">${mem.icon || '🌸'}</span>
+                        <div class="flex-1">
+                            <h4 class="font-gothic text-xs font-bold text-pink-400 leading-tight">${mem.title}</h4>
+                            <p class="text-[8px] text-slate-500 font-mono tracking-widest uppercase mb-1">${mem.date || 'Lembrança'}</p>
+                            <p class="text-xs text-slate-300 font-light leading-relaxed italic">"${mem.desc}"</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button onclick="deleteMemory(${mem.id})" class="text-[8px] text-red-500/60 hover:text-red-400 uppercase tracking-wider">Esquecer ✕</button>
+                    </div>
+                `;
+                memoriesFeed.appendChild(card);
+            });
+        }
+
+        function showAddMemoryForm() {
+            formContainer.classList.remove('hidden');
+        }
+
+        function hideAddMemoryForm() {
+            formContainer.classList.add('hidden');
+        }
+
+        function saveNewMemory() {
+            const title = memTitleInput.value.trim();
+            const desc = memDescInput.value.trim();
+
+            if (!title || !desc) {
+                return;
+            }
+
+            const icons = ["🔑", "🗝️", "🌸", "🐈‍⬛", "🕸️", "✨", "🧵", "🔘"];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+
+            const newMem = {
+                id: Date.now(),
+                title: title,
+                desc: desc,
+                date: "Costurado Agora",
+                icon: randomIcon,
+                img: state.currentGeneratedBase64
+            };
+
+            state.memories.unshift(newMem);
+            localStorage.setItem('coraline_memories_v3', JSON.stringify(state.memories));
+
+            memTitleInput.value = '';
+            memDescInput.value = '';
+            clearArtPreview();
+
+            hideAddMemoryForm();
+            renderMemories();
+
+            if (state.audioCtx) {
+                playSoundTone(880, state.audioCtx.currentTime, 0.6, 'sine', 0.15);
+            }
+        }
+
+        function deleteMemory(id) {
+            state.memories = state.memories.filter(m => m.id !== id);
+            localStorage.setItem('coraline_memories_v3', JSON.stringify(state.memories));
+            renderMemories();
+        }
+
+        // --- CONTROLE DA CARTA AO MEU AMOR ---
+        const modalLoveLetter = document.getElementById('modal-love-letter');
+
+        function openLoveLetter() {
+            modalLoveLetter.classList.remove('hidden');
+            playChatMeowSequence(); // Gato mia em carinho ao abrir a carta
+        }
+
+        function closeLoveLetter() {
+            modalLoveLetter.classList.add('hidden');
+        }
+
+        // --- REINICIAR GAMEPLAY ---
+        function resetGame() {
+            state.currentEnigmaStep = 1;
+            state.foundMemoriesCount = 0;
+            state.seeingStoneActive = false;
+
+            appContainer.classList.remove('seeing-stone-active');
+            btnSeeingStone.classList.remove('glow-green', 'bg-emerald-950/80');
+            stoneStatusText.textContent = "Revelar Pistas Ocultas";
+
+            keyItem.classList.remove('scale-75', 'opacity-50');
+            lockZone.classList.remove('glow-pink', 'scale-110');
+
+            stopLullaby();
+            state.unlocked = false;
+            
+            showScreen('portal');
+            updatePuzzleUI();
+        }
+    </script>
+</body>
+</html>
